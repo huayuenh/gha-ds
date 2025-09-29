@@ -1,0 +1,17 @@
+---
+name: hyh test act
+description: testing
+author: hyh
+branding: 
+  icon: 'check-square’
+  color: 'green'
+runs:
+  using: composite
+  steps:
+    - name: ds 
+      run: |     
+        curl -fsSL https://clis.cloud.ibm.com/install/linux | sh
+        ibmcloud --version
+        ibmcloud config --check-version=false
+        ibmcloud plugin install -f kubernetes-service
+        ibmcloud plugin install -f container-registry
